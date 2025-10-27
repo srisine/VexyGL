@@ -1,0 +1,16 @@
+#version 330 core
+out vec4 FragColor;
+
+in vec3 texCoords;
+
+uniform samplerCube skybox;
+uniform samplerCube skybox1;
+uniform float blendFactor;
+
+void main()
+{    
+    vec4 dayColor = texture(skybox, texCoords);
+    vec4 nightColor = texture(skybox1, texCoords);
+    FragColor = mix(dayColor, nightColor, blendFactor);
+    //FragColor = texture(skybox, texCoords);
+}

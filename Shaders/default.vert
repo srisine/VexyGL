@@ -1,0 +1,23 @@
+#version 330 core
+layout (location = 0) in vec3 aPos;
+layout (location = 1) in vec2 aTexCoord;
+layout (location = 2) in mat4 instanceModel;
+layout (location = 3) in vec3 aNormal;
+
+out vec2 TexCoord;
+out vec3 FragPos;
+out vec3 normal;
+
+uniform mat4 view;
+uniform mat4 proj;
+
+void main()
+{
+
+    FragPos = vec3(instanceModel * vec4(aPos, 1.0));
+
+    gl_Position = proj * view * instanceModel * vec4(aPos, 1.0);
+    TexCoord = vec2(aTexCoord.x, 1.0 - aTexCoord.y);
+    normal = mat3(transpose(inverse(instanceModel))) * aNormal;
+}
+

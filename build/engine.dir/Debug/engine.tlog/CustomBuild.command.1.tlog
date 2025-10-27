@@ -1,0 +1,10 @@
+^D:\PROJECTS\CPP\VEXY\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/Projects/CPP/Vexy -BD:/Projects/CPP/Vexy/build --check-stamp-file D:/Projects/CPP/Vexy/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

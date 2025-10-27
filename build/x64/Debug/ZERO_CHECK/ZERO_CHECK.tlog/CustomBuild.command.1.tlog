@@ -1,0 +1,10 @@
+^D:\PROJECTS\CPP\VEXY\BUILD\CMAKEFILES\604A05F8C8AD62D9AFD4FB5521FD7497\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/Projects/CPP/Vexy -BD:/Projects/CPP/Vexy/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file D:/Projects/CPP/Vexy/build/engine.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
